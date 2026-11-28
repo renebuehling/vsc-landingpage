@@ -157,6 +157,10 @@ function startdrag(event)
 {
   if (getActiveTool()!=='tMove'){return;}
 
+  // Skip dragging when the user presses the remove button.
+  const removeButton = event.target.closest('.remove-recent');
+  if (removeButton) {return;}
+
   let guidProvider = event.target.closest('[data-guid]');
   if (!guidProvider) {return;}
 
@@ -299,6 +303,16 @@ function clickProject(event)
 }
 
 
+/**
+ * Requests removal of the selected URI and keeps the click from reaching the project row.
+ * @param {MouseEvent} event Click on the Recent removal button.
+ */
+function removeRecent(event)
+{
+  event.stopPropagation();
+  vscode.postMessage({command:'removeRecent', path:event.currentTarget.dataset['path']});
+}
+
 let model/*:LandingPageModel*/={};
 
 window.addEventListener('message', event => 
@@ -308,7 +322,13 @@ window.addEventListener('message', event =>
 
   switch (message.command) 
   {
-    case 'syncModel': 
+    case 'syncModel':
+      // Keep the focused entry's URI before reusing its row.
+      const focusedRemoveButton = document.activeElement?.closest('.remove-recent');
+      const focusedRecentPath = focusedRemoveButton?.dataset['path'];
+
+      // Show remove buttons only when enabled in Settings.
+      document.body.classList.toggle('recent-item-deletion-enabled', message.enableSingleItemDeletion===true);
       if (message.forceRebuild===true)
       {
         for(let element of document.querySelectorAll('.group:not([data-prototype])'))
@@ -377,6 +397,16 @@ window.addEventListener('message', event =>
             elProject.dataset['shade']=landingPageProject.shade;
             elProject.setAttribute('title',unescape(landingPageProject.path));
 
+            // Give each Recent button the URI and name of its entry.
+            if (isSealed)
+            {
+              const removeButton = elProject.querySelector('.remove-recent');
+              const removeLabel = `Remove ${landingPageProject.label} from Recent`;
+              removeButton.dataset['path'] = landingPageProject.path;
+              removeButton.title = removeLabel;
+              removeButton.setAttribute('aria-label', removeLabel);
+            }
+
           }   
         }catch(error) {console.error(error);}              
       }
@@ -393,7 +423,13 @@ window.addEventListener('message', event =>
         _recentFilterText = message.model.viewState.recentFilterText; 
         document.getElementById('filterinput').value = message.model.viewState.recentFilterText;
       }      
-      applyFilter(); 
+      applyFilter();
+
+      // Move focus to the filter so another Enter press cannot remove the next entry.
+      if (focusedRemoveButton && (!focusedRemoveButton.isConnected || focusedRemoveButton.dataset['path']!==focusedRecentPath))
+      {
+        document.getElementById('filterinput').focus();
+      }
       break;
     case 'setFocusToFilterInput':
       const input = document.querySelector('#filterinput');

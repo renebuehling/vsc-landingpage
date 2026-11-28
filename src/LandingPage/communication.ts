@@ -1,14 +1,18 @@
 import * as vscode from 'vscode';
 import { findFirst, LandingPageGroup, LandingPageModel, LandingPageProject, ScanResult } from './LandingPageModel';
-import { importVscRecentList } from './history';
+import { importVscRecentList, removeVscRecentItem } from './history';
 import { parseURI } from './utils';
+
+/** VS Code setting that enables the per-item removal button in Recent. */
+export const enableSingleItemDeletionSetting = 'vsc-landingpage.enableSingleItemDeletion';
 
 /** 
  * Model for data sent from landingpage2.html to communictations.ts 
  */
 interface MessageFromWebview
 {
-	command:'documentReady'|'rename'|'createBookmark'|'createGroup'|'remove'|'open'|'move'|'patch'|'openSettings'|'setViewState';
+	/** Action requested by the landing page. */
+	command:'documentReady'|'rename'|'createBookmark'|'createGroup'|'remove'|'removeRecent'|'open'|'move'|'patch'|'openSettings'|'setViewState';
 
 	//text?:string;
   /** GUID value of model fragment this command refers to. */
@@ -17,6 +21,8 @@ interface MessageFromWebview
   pickFolder?:boolean;  
   /** If true, comman `remove` will not show a confirmation dialog. */
   dontAsk?:boolean;
+  /** For command 'removeRecent', the serialized URI of the selected Recent entry. */
+  path?:string;
 
   /** For command 'move' the GUID of the element the dragged element (GUID) is placed relative to. */
   guid2?:string;
@@ -44,10 +50,15 @@ interface MessageToWebview
   forceRebuild?:boolean;
 }
 
+/**
+ * Sends a model update with live settings kept separate from the stored bookmark model.
+ * @param message Model update to send.
+ * @param webviewPanel Landing page panel that receives the update.
+ */
 function sendMessageToWebview(message:MessageToWebview, webviewPanel:vscode.WebviewPanel):void
 {
   // console.log('main: send message to view',message, this.webviewPanel);
-  webviewPanel.webview.postMessage(message);
+  webviewPanel.webview.postMessage({...message, enableSingleItemDeletion:isSingleItemDeletionEnabled()});
 }
 
 /**
@@ -73,6 +84,12 @@ function saveModel(model:LandingPageModel):void
   landingPageExtContext.globalState.update('landingPageModel',model);
 }
 
+/** Returns whether individual Recent items can be removed from the landing page. */
+function isSingleItemDeletionEnabled():boolean
+{
+  return vscode.workspace.getConfiguration().get<boolean>(enableSingleItemDeletionSetting)===true;
+}
+
 /**
  * Loads the most recently used (mru) entries from Visual Studio Code itself
  * as bookmarks in the landingpage model.
@@ -85,8 +102,9 @@ function saveModel(model:LandingPageModel):void
  * is used to identify these "sealed" items in frontend.
  * 
  * @param sharedModel Model to inject mru bookmarks into.
+ * @returns The refreshed Recent group.
  */
-async function populateVscMru(sharedModel:LandingPageModel):Promise<void>
+async function populateVscMru(sharedModel:LandingPageModel):Promise<LandingPageGroup>
 {
   let mruFound = findFirst('@vsc-mru',sharedModel);
   let mruGroup:LandingPageGroup;
@@ -100,6 +118,7 @@ async function populateVscMru(sharedModel:LandingPageModel):Promise<void>
     sharedModel.groups.push(mruGroup);
   }
   mruGroup.projects=await importVscRecentList();
+  return mruGroup;
 }
 
 /**
@@ -122,7 +141,7 @@ export async function resetModel(sharedModel:LandingPageModel):Promise<void>
  */
 export function syncModelInWebview(webviewPanel:vscode.WebviewPanel, sharedModel:LandingPageModel):void
 {
-  sendMessageToWebview({command:'syncModel',model:sharedModel}, webviewPanel); // when webview is ready, send model to it
+  sendMessageToWebview({command:'syncModel',model:sharedModel}, webviewPanel);
 }
 
 /**
@@ -133,7 +152,8 @@ export function syncModelInWebview(webviewPanel:vscode.WebviewPanel, sharedModel
  */
 export async function handleMessageFromWebview(message:MessageFromWebview,webviewPanel:vscode.WebviewPanel, sharedModel:LandingPageModel):Promise<void>
 {
-  await populateVscMru(sharedModel);
+  // Use the current VS Code history to check which entries can be removed.
+  const mruGroup = await populateVscMru(sharedModel);
 
   // console.log('main: handle message',this);
   switch(message.command)
@@ -223,6 +243,23 @@ export async function handleMessageFromWebview(message:MessageFromWebview,webvie
       }
       else {console.warn(`remove: item with guid "${message.guid}" not found.`,sharedModel);}        
       break;
+    case 'removeRecent':
+    {
+      // Use the URI because Recent GUIDs change when the list is reordered.
+      const path = message.path;
+      if (!isSingleItemDeletionEnabled() || !path) {break;}
+
+      // Restrict removal to URIs in the refreshed Recent group.
+      if (mruGroup.projects.some(project => project.path === path))
+      {
+        await removeVscRecentItem(path);
+        // Read the updated history before refreshing the page.
+        await populateVscMru(sharedModel);
+      }
+      // Sync even if the entry was already removed from Open Recent elsewhere.
+      syncModelInWebview(webviewPanel, sharedModel);
+      break;
+    }
     case 'open': // {guid: item with path to open}        
       let projectFound = findFirst(message.guid, sharedModel);
       if(projectFound!==null)

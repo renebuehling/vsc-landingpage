@@ -98,6 +98,36 @@
     display: none !important;
   }
 
+  // Show remove buttons only in Recent and only when enabled.
+  .remove-recent { display: none; }
+
+  &.recent-item-deletion-enabled .sealed
+  {
+    .remove-recent
+    {
+      // Use the toolbar button size in both layouts.
+      display: flex;
+      flex: 0 0 var(--buttonsize);
+      align-self: center;
+      width: var(--buttonsize);
+      height: var(--buttonsize);
+      pointer-events: auto; // Keep removal available when the active tool locks the rest of Recent.
+    }
+
+    .grid
+    {
+      .remove-recent
+      {
+        // Place the button in the top-right corner of each card.
+        position: absolute;
+        inset: var(--ctrlspace) var(--ctrlspace) auto auto;
+      }
+
+      // Keep the card label below the button.
+      .project .textblock { top: calc(var(--buttonsize) + var(--ctrlspace)); }
+    }
+  }
+
   .lucide
   {
     width: 19px;

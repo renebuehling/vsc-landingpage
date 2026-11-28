@@ -140,6 +140,7 @@ Landingpage works with light and dark theme:
 This extension contributes the following settings:
 
 * `vsc-landingpage.autoshowOnStartup`: Enable/disable automatic opening of Landingpage in empty windows.
+* `vsc-landingpage.enableSingleItemDeletion`: Show a remove button on each [Recent entry](#recent). Disabled by default.
 
 <!-- ## Known Issues
 

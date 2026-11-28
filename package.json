@@ -76,6 +76,11 @@
           "type": "boolean",
           "default": true,
           "description": "Open Landingpage automatically in empty windows."
+        },
+        "vsc-landingpage.enableSingleItemDeletion": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a remove button on each Recent item to remove it from VS Code's Open Recent history."
         }
       }
     }

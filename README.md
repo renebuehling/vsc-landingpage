@@ -117,7 +117,7 @@ Groups and bookmarks can be removed from Landingpage. The original linked target
 
 ![Remove items](doc/img/remove.gif)
 
-> **Group *Recent* is read-only.** Neither bookmarks nor the group itself can be removed. See also: [Understanding 'Recent'](#recent)
+> The Delete Tool applies to custom groups and bookmarks. To remove an entry from *Recent*, enable the per-item button described below.
 
 <a name="recent"></a>
 
@@ -126,6 +126,8 @@ Groups and bookmarks can be removed from Landingpage. The original linked target
 "Recent" group is a collection of bookmarks that behaves similiar to user created groups, but it is populated automatically. Therefore all changes would be lost on update which is why most editing is locked here. 
 
 "Recent" bookmarks are refreshed whenever Welcome page is reopened or when Reset-Command is called from Landingpage View's "..." menu.
+
+Enable **Landingpage › Enable Single Item Deletion** (`vsc-landingpage.enableSingleItemDeletion`) in VS Code Settings to show an × on each *Recent* item. Clicking × removes that entry from both the landing page and **File › Open Recent**. The linked file, folder, or workspace stays on disk. This setting is off by default.
 
 ### Support for Dark Theme
 

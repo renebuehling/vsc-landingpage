@@ -2,14 +2,20 @@
 
 See also [vsc-extension-quickstart](vsc-extension-quickstart.md)
 
-## Generate the webview CSS
+## Webview styles
 
-**Make all style changes in [`landingpage2.scss`](src/LandingPage/content/landingpage2.scss).** Sass generates `src/LandingPage/content/dist/landingpage2.css` and overwrites any manual edits to that file. The generated CSS is ignored by Git, and Webpack reads it when bundling the extension.
+**Edit [`landingpage2.scss`](src/LandingPage/content/landingpage2.scss).** Any edits to generated CSS are lost when Sass runs again. Webpack compiles the SCSS and embeds the resulting CSS in the extension on every local build and when packaging a VSIX.
 
-From the repository root, install the dependencies and generate the CSS before your first local build or test run. Run the Sass command again after changing the SCSS.
+From the repository root, install the dependencies and run the local build. Use `npm run watch` to rebuild as you edit the SCSS.
 
 ```sh
 npm install --no-package-lock
+npm run compile
+```
+
+To inspect the CSS separately, generate a local copy with Sass.
+
+```sh
 npx sass --no-source-map src/LandingPage/content/landingpage2.scss src/LandingPage/content/dist/landingpage2.css
 ```
 
@@ -21,7 +27,7 @@ npx sass --no-source-map src/LandingPage/content/landingpage2.scss src/LandingPa
 
 ## Build local .vsix file
 
-After [generating the CSS](#generate-the-webview-css), run `npm run compile` to build the extension locally or `vsce package` to build and create an installable `.vsix`.
+Run `vsce package` from the repository root to build the extension and create an installable `.vsix`.
 
 
 ## Release

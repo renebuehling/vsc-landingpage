@@ -7,6 +7,9 @@ import { LandingPageModel } from './LandingPage/LandingPageModel';
 import { importVscRecentList } from './LandingPage/history';
 import { LandingPageTemplate2 } from './LandingPage/LandingPageTemplate2';
 
+// Let webview tests render the same bundled HTML, styles and icons as the extension.
+export { LandingPageTemplate2 };
+
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) 

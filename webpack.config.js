@@ -37,18 +37,13 @@ const extensionConfig = {
             loader: 'ts-loader'
           }
         ]
-      },           
-      // {
-      //   test: /\.s[ac]ss$/i,
-      //   use: [
-      //     // Creates `style` nodes from JS strings
-      //     "style-loader",
-      //     // Translates CSS into CommonJS
-      //     "css-loader",
-      //     // Compiles Sass to CSS
-      //     "sass-loader",
-      //   ],
-      // },
+      },
+      {
+        // The webview template embeds the compiled CSS in a <style> tag.
+        test: /\.scss$/,
+        use: ['sass-loader'],
+        type: 'asset/source'
+      },
       {
         test: /\.svg$/,
         loader: 'svg-inline-loader' //https://v4.webpack.js.org/loaders/svg-inline-loader/

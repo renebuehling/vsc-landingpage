@@ -38,7 +38,7 @@ You can also add items which are not yet in the MRU list using **file or folder 
 
 ![Add from file system](doc/img/add-folder.gif)
 
-> **Group *Recent* is read-only.** Its content is populated from Visual Studio's recently used items. You cannot add any entries here. See also: [Understanding 'Recent'](#recent)
+> **Group *Recent* is read-only by default.** Its content is populated from Visual Studio's recently used items. You cannot add any entries here. See also: [Understanding 'Recent'](#recent)
 
 
 ### Rearrange bookmarks per Drag and Drop
@@ -51,7 +51,7 @@ Use drag and drop in move mode to customize the order to your needs:
 
 ![Rearrange using Drag and Drop](doc/img/move-bookmark.gif)
 
-> **Group *Recent* is read-only.** You can drag bookmarks *from* Recent *to* other groups, but not the other way around. The order of bookmarks within Recent group cannot be changed. See also: [Understanding 'Recent'](#recent)
+> **Group *Recent* is read-only by default.** You can drag bookmarks *from* Recent *to* other groups, but not the other way around. The order of bookmarks within Recent group cannot be changed. See also: [Understanding 'Recent'](#recent)
 
 ### Filter View
 
@@ -72,7 +72,7 @@ Labels of bookmarks and groups are initialized with the name of the linked file 
 
 ![Rename groups or bookmarks](doc/img/rename.gif)
 
-> **Group *Recent* is read-only.** Labels of bookmarks or the Recent group itself are detected automatically and cannot be changed. See also: [Understanding 'Recent'](#recent)
+> **Group *Recent* is read-only by default.** Labels of bookmarks or the Recent group itself are detected automatically and cannot be changed. See also: [Understanding 'Recent'](#recent)
 
 
 #### Colorizing Bookmarks and Groups
@@ -90,7 +90,7 @@ Use paint tool to change the color shade of bookmarks:
 
 ![Colorize groups](doc/img/paint.gif)
 
-> **Group *Recent* is read-only.** Color of bookmarks in Recent list cannot be changed. See also: [Understanding 'Recent'](#recent)
+> **Group *Recent* is read-only by default.** Color of bookmarks in Recent list cannot be changed. See also: [Understanding 'Recent'](#recent)
 
 
 #### Switch List or Grid Layout
@@ -117,7 +117,7 @@ Groups and bookmarks can be removed from Landingpage. The original linked target
 
 ![Remove items](doc/img/remove.gif)
 
-> The Delete Tool applies to custom groups and bookmarks. To remove an entry from *Recent*, enable the per-item button described below.
+> The Delete Tool can also remove individual entries from [Recent](#recent) when **Enable Single Item Deletion** is on.
 
 <a name="recent"></a>
 
@@ -127,7 +127,9 @@ Groups and bookmarks can be removed from Landingpage. The original linked target
 
 "Recent" bookmarks are refreshed whenever Welcome page is reopened or when Reset-Command is called from Landingpage View's "..." menu.
 
-Enable **Landingpage › Enable Single Item Deletion** (`vsc-landingpage.enableSingleItemDeletion`) in VS Code Settings to show an × on each *Recent* item. Clicking × removes that entry from both the landing page and **File › Open Recent**. The linked file, folder, or workspace stays on disk. This setting is off by default.
+Enable **Landingpage › Enable Single Item Deletion** in VS Code Settings, then select the **Delete Tool** in the Landingpage toolbar. Hover over a *Recent* entry to see the delete cursor. Click the entry to remove it from the landing page and **File › Open Recent**. The linked file, folder, or workspace stays on disk. This setting is off by default.
+
+![Recent entries with single item deletion off and on in Reader and Delete modes](doc/img/recent-delete-modes.png)
 
 ### Support for Dark Theme
 
@@ -140,7 +142,7 @@ Landingpage works with light and dark theme:
 This extension contributes the following settings:
 
 * `vsc-landingpage.autoshowOnStartup`: Enable/disable automatic opening of Landingpage in empty windows.
-* `vsc-landingpage.enableSingleItemDeletion`: Show a remove button on each [Recent entry](#recent). Disabled by default.
+* `vsc-landingpage.enableSingleItemDeletion` allows the Delete Tool to remove individual [Recent entries](#recent). Disabled by default.
 
 <!-- ## Known Issues
 

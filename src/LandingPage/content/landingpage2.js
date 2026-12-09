@@ -157,10 +157,6 @@ function startdrag(event)
 {
   if (getActiveTool()!=='tMove'){return;}
 
-  // Skip dragging when the user presses the remove button.
-  const removeButton = event.target.closest('.remove-recent');
-  if (removeButton) {return;}
-
   let guidProvider = event.target.closest('[data-guid]');
   if (!guidProvider) {return;}
 
@@ -310,6 +306,8 @@ function clickProject(event)
 function removeRecent(event)
 {
   event.stopPropagation();
+  // Ignore a click if the tool or setting has hidden the button.
+  if (!event.currentTarget.checkVisibility()) {return;}
   vscode.postMessage({command:'removeRecent', path:event.currentTarget.dataset['path']});
 }
 
@@ -327,7 +325,7 @@ window.addEventListener('message', event =>
       const focusedRemoveButton = document.activeElement?.closest('.remove-recent');
       const focusedRecentPath = focusedRemoveButton?.dataset['path'];
 
-      // Show remove buttons only when enabled in Settings.
+      // Apply the live setting without changing the selected tool.
       document.body.classList.toggle('recent-item-deletion-enabled', message.enableSingleItemDeletion===true);
       if (message.forceRebuild===true)
       {

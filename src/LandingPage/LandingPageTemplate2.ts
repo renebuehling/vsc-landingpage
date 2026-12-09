@@ -3,8 +3,8 @@ import { icons } from './iconography';
 
 //@ts-ignore webpack loading syntax not recongized
 import landingpageHtml from '!!raw-loader!./content/landingpage2.html';
-//@ts-ignore webpack loading syntax not recongized
-import landingpageCss from '!!raw-loader!./content/dist/landingpage2.css';
+//@ts-expect-error Webpack imports the stylesheet as compiled CSS text.
+import landingpageCss from './content/landingpage2.scss';
 
 //@ts-ignore webpack loading syntax not recongized
 import landingpageJs from '!!raw-loader!./content/landingpage2.js';

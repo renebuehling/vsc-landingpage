@@ -49,8 +49,32 @@
   } 
   &[data-active-tool="tDelete"]
   {
-    .group:not(.sealed) { .group-label, .project{ cursor:url(%assetPath%/cursor-delete.png), auto; border:1px dashed var(--danger-color);} }
+    // All removable items use the same cursor and dashed border.
+    .group:not(.sealed) .group-label,
+    .group:not(.sealed) .project,
+    &.recent-item-deletion-enabled .sealed .remove-recent
+    {
+      cursor: url(%assetPath%/cursor-delete.png), auto;
+      border: 1px dashed var(--danger-color);
+    }
     .group.sealed { cursor: not-allowed;  > * { pointer-events: none; } }
+
+    // Unlock each Recent entry while leaving its group protected.
+    &.recent-item-deletion-enabled .sealed .remove-recent
+    {
+      display: block;
+      pointer-events: auto;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      background: transparent;
+      border-radius: inherit;
+
+      // Outline the whole entry when navigating by keyboard.
+      &:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: -2px; }
+    }
   } 
   &[data-active-tool="tMove"]
   {
@@ -98,35 +122,8 @@
     display: none !important;
   }
 
-  // Show remove buttons only in Recent and only when enabled.
+  // Keep the removal action out of the tab order until Delete mode is enabled.
   .remove-recent { display: none; }
-
-  &.recent-item-deletion-enabled .sealed
-  {
-    .remove-recent
-    {
-      // Use the toolbar button size in both layouts.
-      display: flex;
-      flex: 0 0 var(--buttonsize);
-      align-self: center;
-      width: var(--buttonsize);
-      height: var(--buttonsize);
-      pointer-events: auto; // Keep removal available when the active tool locks the rest of Recent.
-    }
-
-    .grid
-    {
-      .remove-recent
-      {
-        // Place the button in the top-right corner of each card.
-        position: absolute;
-        inset: var(--ctrlspace) var(--ctrlspace) auto auto;
-      }
-
-      // Keep the card label below the button.
-      .project .textblock { top: calc(var(--buttonsize) + var(--ctrlspace)); }
-    }
-  }
 
   .lucide
   {

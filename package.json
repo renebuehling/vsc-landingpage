@@ -80,7 +80,7 @@
         "vsc-landingpage.enableSingleItemDeletion": {
           "type": "boolean",
           "default": false,
-          "description": "Show a remove button on each Recent item to remove it from VS Code's Open Recent history."
+          "description": "When this setting is on, select the trash can in the Landingpage toolbar to enter Delete mode. Hover over a Recent entry to see the delete cursor, then click the entry to remove it from Open Recent."
         }
       }
     }

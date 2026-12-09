@@ -3,7 +3,7 @@ import { findFirst, LandingPageGroup, LandingPageModel, LandingPageProject, Scan
 import { importVscRecentList, removeVscRecentItem } from './history';
 import { parseURI } from './utils';
 
-/** VS Code setting that enables the per-item removal button in Recent. */
+/** VS Code setting that allows the Delete Tool to remove individual Recent entries. */
 export const enableSingleItemDeletionSetting = 'vsc-landingpage.enableSingleItemDeletion';
 
 /** 

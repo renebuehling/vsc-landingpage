@@ -44,6 +44,7 @@
             This cannot be undone.</p>
           <p>Linked files or folders on your drives themself are not deleted.</p>
           <p>Hold <code>Ctrl</code> during click to skip the confirmation dialog.</p>
+          <p>With single item deletion enabled, click a Recent entry to remove it from Open Recent.</p>
         </span>
       </button>
       <div class="separator"></div>
@@ -117,6 +118,8 @@
                 Project Label with a lot of text to test overflow and ellipsis.
               </div>
             </div>
+            <!-- Make the whole Recent entry removable by mouse or keyboard. -->
+            <button type="button" class="remove-recent" onclick="removeRecent(event)"></button>
           </div>
         </div>
       </div>

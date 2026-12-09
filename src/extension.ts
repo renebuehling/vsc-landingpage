@@ -2,10 +2,13 @@
 import { join } from 'path';
 import * as vscode from 'vscode';
 import { window } from 'vscode';
-import { handleMessageFromWebview, registerContext, resetModel, syncModelInWebview } from './LandingPage/communication';
+import { enableSingleItemDeletionSetting, handleMessageFromWebview, registerContext, resetModel, syncModelInWebview } from './LandingPage/communication';
 import { LandingPageModel } from './LandingPage/LandingPageModel';
 import { importVscRecentList } from './LandingPage/history';
 import { LandingPageTemplate2 } from './LandingPage/LandingPageTemplate2';
+
+// Let webview tests render the same bundled HTML, styles and icons as the extension.
+export { LandingPageTemplate2 };
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -102,6 +105,13 @@ export function activate(context: vscode.ExtensionContext)
 		//vscode.window.showInformationMessage('Starting the Landinpage');
 	});
 	context.subscriptions.push(cmdShowWelcomePage);
+	// Apply the setting to an existing panel as soon as it changes.
+	context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
+		if (landingpageWebviewPanel && event.affectsConfiguration(enableSingleItemDeletionSetting))
+		{
+			syncModelInWebview(landingpageWebviewPanel, model);
+		}
+	}));
 
 	context.subscriptions.push(
 			vscode.commands.registerCommand('vsc-landingpage.focusInput', () => {

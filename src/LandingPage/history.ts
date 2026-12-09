@@ -3,6 +3,17 @@ import { LandingPageProject } from "./LandingPageModel";
 import { parseURI } from "./utils";
 
 /**
+ * Removes a file, folder, or workspace from VS Code's Open Recent history.
+ * @param path Serialized URI of the recent entry.
+ * @returns A promise that resolves once VS Code has updated its history.
+ */
+export async function removeVscRecentItem(path:string):Promise<void>
+{
+  // Preserve the URI scheme when passing the entry to VS Code.
+  await commands.executeCommand('vscode.removeFromRecentlyOpened', Uri.parse(path));
+}
+
+/**
  * Workspace bookmark in MRU list provided in {@link RecentlyOpenedItems.workspaces}.
  * (Schema guessed from debugger.)
  */

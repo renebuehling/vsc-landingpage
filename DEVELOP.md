@@ -10,7 +10,7 @@ See also [vsc-extension-quickstart](vsc-extension-quickstart.md)
 
 ## Build local .vsix file
 
-Use `vsce package`.
+Run `vsce package` to build the extension and create an installable `.vsix`.
 
 
 ## Release

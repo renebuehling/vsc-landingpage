@@ -90,7 +90,7 @@ async function populateVscMru(sharedModel:LandingPageModel):Promise<void>
 {
   let mruFound = findFirst('@vsc-mru',sharedModel);
   let mruGroup:LandingPageGroup;
-  if(mruFound) //MRU list already yet in model -> use that
+  if(mruFound) //MRU list already in model -> use that
   {
     mruGroup=mruFound.target as LandingPageGroup;
   }
@@ -198,6 +198,10 @@ export async function handleMessageFromWebview(message:MessageFromWebview,webvie
         {
           let index = foundGoP2.ownerGroup.projects.indexOf(foundGoP2.target);
           if (index>=0) {foundGoP2.ownerGroup.projects.splice(index,1);}
+          if (((foundGoP2.target as LandingPageProject).path!==undefined) &&  foundGoP2.target.guid.startsWith('MRU-')) // VSCode-MRU-item: also remove from VSCode
+          {
+            void vscode.commands.executeCommand('vscode.removeFromRecentlyOpened', vscode.Uri.parse((foundGoP2.target as LandingPageProject).path!));
+          }
         }
         else //group in model
         {

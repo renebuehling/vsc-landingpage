@@ -117,7 +117,7 @@ Groups and bookmarks can be removed from Landingpage. The original linked target
 
 ![Remove items](doc/img/remove.gif)
 
-> **Group *Recent* is read-only.** Neither bookmarks nor the group itself can be removed. See also: [Understanding 'Recent'](#recent)
+> **Group *Recent* itself is read-only.** The group can not be removed. Deleting bookmarks within this group remove the items from Visual Studio's Recent list. See also: [Understanding 'Recent'](#recent)
 
 <a name="recent"></a>
 

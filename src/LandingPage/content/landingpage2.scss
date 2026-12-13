@@ -49,8 +49,8 @@
   } 
   &[data-active-tool="tDelete"]
   {
-    .group:not(.sealed) { .group-label, .project{ cursor:url(%assetPath%/cursor-delete.png), auto; border:1px dashed var(--danger-color);} }
-    .group.sealed { cursor: not-allowed;  > * { pointer-events: none; } }
+    .project, :not(.sealed) .group-label{ cursor:url(%assetPath%/cursor-delete.png), auto; border:1px dashed var(--danger-color);}
+    .group.sealed .group-label { cursor: not-allowed;  &, > * { pointer-events: none; } border:none; } //only the sealed group label is deletion-protected
   } 
   &[data-active-tool="tMove"]
   {
@@ -449,6 +449,7 @@
   
               display: -webkit-box;
               -webkit-line-clamp: 6;
+              line-clamp: 6;
               -webkit-box-orient: vertical;
               overflow: hidden;
             }
@@ -498,6 +499,7 @@
             {
               display: -webkit-box;
               -webkit-line-clamp: 1;
+              line-clamp: 1;
               -webkit-box-orient: vertical;
               overflow: hidden;
               max-height: 100%;
